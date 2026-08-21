@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<title>Let's Learn Together</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:Arial,Tahoma,sans-serif;
+    background:#f3f7ff;
+    color:#172033;
+    transition:.3s;
+    overflow-x:hidden;
+}
+
+body.dark{
+    background:#0d1726;
+    color:#fff;
+}
+
+header{
+    width:calc(100% - 20px);
+    margin:10px auto;
+    padding:32px 15px;
+    border-radius:22px;
+    text-align:center;
+    color:white;
+    background:linear-gradient(135deg,#0878e8,#153ba8);
+    box-shadow:0 7px 25px #0003;
+}
+
+header h1{
+    margin:0;
+    font-size:30px;
+}
+
+header p{
+    margin:12px 0 0;
+    font-size:17px;
+}
+
+.menu{
+    position:fixed;
+    top:16px;
+    left:15px;
+    z-index:1000;
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:50%;
+    background:white;
+    color:#0878e8;
+    font-size:27px;
+    box-shadow:0 4px 15px #0004;
+}
+
+.dark .menu{
+    background:#1e293b;
+    color:white;
+}
+
+.side{
+    position:fixed;
+    top:0;
+    right:-320px;
+    width:300px;
+    max-width:85%;
+    height:100vh;
+    z-index:2000;
+    padding:75px 20px;
+    background:white;
+    box-shadow:-5px 0 25px #0005;
+    transition:.3s;
+}
+
+.side.show{right:0}
+
+.dark .side{
+    background:#172236;
+}
+
+.side h2{
+    margin-top:0;
+}
+
+.side button{
+    width:100%;
+    border:0;
+    border-radius:12px;
+    padding:15px;
+    margin:8px 0;
+    text-align:right;
+    font-size:16px;
+    background:#edf4ff;
+}
+
+.dark .side button{
+    background:#26364e;
+    color:white;
+}
+
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1500;
+    background:#0008;
+}
+
+.overlay.show{display:block}
+
+.container{
+    width:94%;
+    max-width:900px;
+    margin:20px auto;
+}
+
+.subtitle{
+    text-align:center;
+    margin:28px 0 20px;
+}
+
+.card{
+    margin:13px 0;
+    overflow:hidden;
+    border-radius:17px;
+    background:white;
+    box-shadow:0 4px 17px #0002;
+}
+
+.dark .card{
+    background:#1e293b;
+}
+
+.card-title{
+    padding:20px 17px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.card-title span:first-child{
+    line-height:1.6;
+}
+
+.card-title:hover{
+    background:#f0f6ff;
+}
+
+.dark .card-title:hover{
+    background:#26364e;
+}
+
+.arrow{
+    transition:.3s;
+}
+
+.card.open .arrow{
+    transform:rotate(180deg);
+}
+
+.card-buttons{
+    display:none;
+    gap:9px;
+    padding:0 15px 17px;
+}
+
+.card.open .card-buttons{
+    display:flex;
+}
+
+.card-buttons button{
+    flex:1;
+    padding:13px 5px;
+    border:0;
+    border-radius:10px;
+    color:white;
+    font-size:15px;
+}
+
+.lesson-btn{background:#0878e8}
+.exercise-btn{background:#16a34a}
+
+.page{display:none}
+.page.active{display:block}
+
+.back{
+    margin-bottom:15px;
+    padding:12px 19px;
+    border:0;
+    border-radius:10px;
+    background:#64748b;
+    color:white;
+    font-size:15px;
+}
+
+.lesson{
+    padding:21px;
+    border-radius:19px;
+    background:white;
+    box-shadow:0 5px 20px #0002;
+    line-height:2;
+}
+
+.dark .lesson{
+    background:#1e293b;
+}
+
+.lesson h2{
+    margin-top:0;
+    color:#0878e8;
+    line-height:1.5;
+}
+
+.lesson h3{
+    color:#0878e8;
+    margin-top:30px;
+}
+
+.hero{
+    padding:25px;
+    margin-bottom:20px;
+    border-radius:18px;
+    text-align:center;
+    font-size:70px;
+    background:#e9f3ff;
+}
+
+.dark .hero{
+    background:#26364e;
+}
+
+.vocab{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    margin:15px 0;
+}
+
+.word{
+    padding:13px;
+    border-radius:11px;
+    background:#edf5ff;
+    border-right:4px solid #0878e8;
+}
+
+.dark .word{
+    background:#26364e;
+}
+
+.english{
+    direction:ltr;
+    text-align:left;
+    font-weight:bold;
+    color:#0878e8;
+}
+
+.example{
+    margin:12px 0;
+    padding:15px;
+    border-radius:11px;
+    background:#f7f9fc;
+    border:1px solid #e0e7f0;
+}
+
+.dark .example{
+    background:#182438;
+    border-color:#334155;
+}
+
+.example .en{
+    direction:ltr;
+    text-align:left;
+    font-weight:bold;
+    color:#0878e8;
+}
+
+.example .ar{
+    margin-top:6px;
+}
+
+.tip{
+    margin:25px 0;
+    padding:17px;
+    border-right:5px solid #0878e8;
+    border-radius:10px;
+    background:#edf6ff;
+}
+
+.dark .tip{
+    background:#26364e;
+}
+
+.quiz{
+    padding:20px;
+    border-radius:19px;
+    background:white;
+    box-shadow:0 5px 20px #0002;
+}
+
+.dark .quiz{
+    background:#1e293b;
+}
+
+.progress{
+    height:9px;
+    margin:15px 0;
+    overflow:hidden;
+    border-radius:10px;
+    background:#ddd;
+}
+
+.progress-bar{
+    width:0;
+    height:100%;
+    background:#0878e8;
+    transition:.3s;
+}
+
+#question{
+    line-height:1.8;
+}
+
+.option{
+    width:100%;
+    margin:6px 0;
+    padding:14px;
+    border:2px solid #d8e1ed;
+    border-radius:11px;
+    background:white;
+    text-align:right;
+    font-size:15px;
+    line-height:1.6;
+}
+
+.dark .option{
+    background:#26364e;
+    color:white;
+    border-color:#475569;
+}
+
+.option.correct{
+    background:#dcfce7!important;
+    color:#166534!important;
+    border-color:#22c55e!important;
+}
+
+.option.wrong{
+    background:#fee2e2!important;
+    color:#991b1b!important;
+    border-color:#ef4444!important;
+}
+
+.feedback{
+    display:none;
+    margin-top:13px;
+    padding:13px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.feedback.good{
+    display:block;
+    background:#dcfce7;
+    color:#166534;
+}
+
+.feedback.bad{
+    display:block;
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.next{
+    display:none;
+    width:100%;
+    margin-top:13px;
+    padding:14px;
+    border:0;
+    border-radius:10px;
+    background:#0878e8;
+    color:white;
+    font-size:16px;
+}
+
+.result{
+    padding:25px;
+    border-radius:20px;
+    background:white;
+    text-align:center;
+    box-shadow:0 5px 20px #0002;
+}
+
+.dark .result{
+    background:#1e293b;
+}
+
+.score{
+    font-size:60px;
+    font-weight:bold;
+    color:#0878e8;
+}
+
+.stat{
+    margin:9px 0;
+    padding:14px;
+    border-radius:10px;
+    background:#edf5ff;
+}
+
+.dark .stat{
+    background:#26364e;
+}
+
+.home-btn{
+    margin-top:10px;
+    padding:13px 23px;
+    border:0;
+    border-radius:10px;
+    background:#0878e8;
+    color:white;
+    font-size:16px;
+}
+
+.story{
+    margin:18px 0;
+    padding:20px;
+    border-radius:16px;
+    background:#f7faff;
+    border:1px solid #dce8f5;
+}
+
+.dark .story{
+    background:#182438;
+    border-color:#334155;
+}
+
+.story h3{
+    color:#0878e8;
+}
+
+.story-en{
+    direction:ltr;
+    text-align:left;
+    line-height:2;
+    font-size:16px;
+}
+
+.story-ar{
+    line-height:2;
+    margin-top:15px;
+    padding-top:15px;
+    border-top:1px solid #ccd7e5;
+}
+
+footer{
+    padding:30px 15px;
+    text-align:center;
+    opacity:.7;
+    line-height:1.8;
+}
+
+.whatsappText{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+@media(max-width:500px){
+    header h1{font-size:25px}
+    header p{font-size:15px}
+    .card-title{font-size:15px}
+    .lesson{padding:17px}
+    .lesson p{font-size:16px}
+    .quiz{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu" onclick="toggleMenu()">⋮</button>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<aside class="side" id="side">
+    <h2>⚙️ الإعدادات</h2>
+
+    <button onclick="toggleDark()">
+        🌙 الوضع الليلي / ☀️ النهاري
+    </button>
+
+    <button onclick="goHome()">
+        🏠 الصفحة الرئيسية
+    </button>
+
+    <button onclick="contactDeveloper()">
+        📱 التواصل عبر واتساب
+    </button>
+</aside>
+
+
+<!-- الرئيسية -->
+
+<section class="page active" id="home">
+
+<header>
+    <h1>Let's Learn Together</h1>
+    <p>خطتك نحو تعلم الإنجليزية 🇬🇧🚀</p>
+</header>
+
+<div class="container">
+
+<h2 class="subtitle">
+    📚 اختر درسًا وابدأ التعلم
+</h2>
+
+<div id="cards"></div>
+
+</div>
+
+<footer>
+    <strong>Let's Learn Together © 2026</strong>
+    <div class="whatsappText">
+        انتظروا تكملة الدروس 📚<br>
+        للتواصل عبر واتساب: 0770737040
+    </div>
+</footer>
+
+</section>
+
+
+<!-- الدرس -->
+
+<section class="page" id="lessonPage">
+
+<div class="container">
+
+<button class="back" onclick="goHome()">← العودة إلى الدروس</button>
+
+<article class="lesson">
+
+<h2 id="lessonTitle"></h2>
+
+<div id="lessonContent"></div>
+
+</article>
+
+</div>
+
+</section>
+
+
+<!-- الاختبار -->
+
+<section class="page" id="quizPage">
+
+<div class="container">
+
+<button class="back" onclick="goHome()">← العودة إلى الدروس</button>
+
+<div class="quiz">
+
+<h2 id="quizTitle"></h2>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<p id="questionNumber"></p>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<div id="feedback" class="feedback"></div>
+
+<button class="next" id="nextButton" onclick="nextQuestion()">
+    السؤال التالي →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- النتيجة -->
+
+<section class="page" id="resultPage">
+
+<div class="container">
+
+<div class="result">
+
+<h1>🎉 انتهى الاختبار!</h1>
+
+<div class="score" id="score">0%</div>
+
+<div class="stat" id="correctStat"></div>
+<div class="stat" id="wrongStat"></div>
+<div class="stat" id="percentStat"></div>
+
+<button class="home-btn" onclick="goHome()">
+    🏠 العودة إلى الدروس
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- القصص -->
+
+<section class="page" id="storiesPage">
+
+<div class="container">
+
+<button class="back" onclick="goHome()">← العودة إلى الدروس</button>
+
+<article class="lesson">
+
+<h2>📚 قصص إنجليزية مترجمة</h2>
+
+<p>
+اقرأ القصة الإنجليزية أولًا وحاول فهمها بنفسك،
+ثم اقرأ الترجمة العربية لمعرفة الكلمات والجمل التي لم تفهمها.
+</p>
+
+<div id="stories"></div>
+
+</article>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =========================================================
+   بيانات الدروس
+========================================================= */
+
+const lessons = [
+
+{
+title:"الأساسيات والتحيات",
+icon:"👋",
+description:"تعلم أهم الكلمات والجمل التي تحتاجها عند بداية تعلم الإنجليزية.",
+vocab:[
+["Hello","مرحبا"],
+["Good morning","صباح الخير"],
+["Good evening","مساء الخير"],
+["Thank you","شكرًا لك"],
+["Please","من فضلك"],
+["Sorry","آسف"],
+["Goodbye","إلى اللقاء"],
+["Welcome","أهلًا وسهلًا"]
+],
+sentences:[
+["Hello, how are you today?","مرحبًا، كيف حالك اليوم؟"],
+["Thank you for helping me.","شكرًا لك على مساعدتي."],
+["Please wait for me here.","من فضلك انتظرني هنا."],
+["Good morning, I hope you are well.","صباح الخير، أتمنى أن تكون بخير."],
+["I am sorry for being late.","أنا آسف لأنني تأخرت."]
+]
+},
+
+{
+title:"التعريف بالنفس",
+icon:"🙋",
+description:"تعلم كيف تقدم نفسك وتتحدث عن اسمك وعمرك وبلدك وهواياتك.",
+vocab:[
+["name","اسم"],
+["age","عمر"],
+["country","بلد"],
+["city","مدينة"],
+["student","طالب"],
+["hobby","هواية"],
+["family","عائلة"],
+["friend","صديق"]
+],
+sentences:[
+["My name is Adam and I am seventeen years old.","اسمي آدم وعمري سبعة عشر عامًا."],
+["I live in Morocco with my family.","أعيش في المغرب مع عائلتي."],
+["I like learning English in my free time.","أحب تعلم الإنجليزية في وقت فراغي."],
+["My favorite hobby is playing football.","هوايتي المفضلة هي لعب كرة القدم."],
+["I have many friends at school.","لدي العديد من الأصدقاء في المدرسة."]
+]
+},
+
+{
+title:"العائلة",
+icon:"👨‍👩‍👦",
+description:"تعلم الكلمات والجمل المتعلقة بالعائلة والأشخاص المقربين.",
+vocab:[
+["father","أب"],
+["mother","أم"],
+["brother","أخ"],
+["sister","أخت"],
+["parents","الوالدان"],
+["son","ابن"],
+["daughter","ابنة"],
+["family","عائلة"]
+],
+sentences:[
+["My father works in a small shop.","والدي يعمل في متجر صغير."],
+["My mother prepares dinner every evening.","والدتي تحضر العشاء كل مساء."],
+["I have one brother and two sisters.","لدي أخ واحد وأختان."],
+["My family always supports me.","عائلتي تدعمني دائمًا."],
+["We usually eat dinner together.","عادة نتناول العشاء معًا."]
+]
+},
+
+{
+title:"المدرسة والدراسة",
+icon:"🏫",
+description:"تعلم مفردات المدرسة والمواد الدراسية والجمل التي يستخدمها الطلاب.",
+vocab:[
+["school","مدرسة"],
+["teacher","أستاذ"],
+["student","طالب"],
+["lesson","درس"],
+["homework","واجب منزلي"],
+["exam","امتحان"],
+["book","كتاب"],
+["classroom","قسم دراسي"]
+],
+sentences:[
+["I go to school every morning.","أذهب إلى المدرسة كل صباح."],
+["My teacher explains the lesson clearly.","أستاذي يشرح الدرس بوضوح."],
+["I need to finish my homework tonight.","أحتاج إلى إنهاء واجبي الليلة."],
+["We have an English exam next week.","لدينا امتحان في الإنجليزية الأسبوع القادم."],
+["This book is very useful for beginners.","هذا الكتاب مفيد جدًا للمبتدئين."]
+]
+},
+
+{
+title:"الوقت والروتين اليومي",
+icon:"⏰",
+description:"تعلم كيف تتحدث عن الوقت والأشياء التي تفعلها خلال يومك.",
+vocab:[
+["morning","الصباح"],
+["afternoon","بعد الظهر"],
+["evening","المساء"],
+["night","الليل"],
+["early","مبكرًا"],
+["late","متأخرًا"],
+["usually","عادة"],
+["sometimes","أحيانًا"]
+],
+sentences:[
+["I usually wake up early in the morning.","عادة أستيقظ مبكرًا في الصباح."],
+["I have breakfast before going to school.","أتناول الفطور قبل الذهاب إلى المدرسة."],
+["Sometimes I study in the afternoon.","أحيانًا أدرس في فترة بعد الظهر."],
+["I usually go to bed at night.","عادة أذهب إلى النوم ليلًا."],
+["I was late because the bus arrived late.","تأخرت لأن الحافلة وصلت متأخرة."]
+]
+},
+
+{
+title:"الطعام والشراب",
+icon:"🍕",
+description:"تعلم أهم الكلمات والجمل المستخدمة عند الحديث عن الطعام والشراب.",
+vocab:[
+["food","طعام"],
+["water","ماء"],
+["bread","خبز"],
+["rice","أرز"],
+["chicken","دجاج"],
+["vegetables","خضروات"],
+["hungry","جائع"],
+["thirsty","عطشان"]
+],
+sentences:[
+["I am hungry and I would like some food.","أنا جائع وأريد بعض الطعام."],
+["Can I have a glass of water, please?","هل يمكنني الحصول على كوب من الماء من فضلك؟"],
+["My favorite food is chicken with rice.","طعامي المفضل هو الدجاج مع الأرز."],
+["We should eat more vegetables.","يجب أن نتناول المزيد من الخضروات."],
+["I am thirsty after playing football.","أنا عطشان بعد لعب كرة القدم."]
+]
+},
+
+{
+title:"المنزل والغرفة",
+icon:"🏠",
+description:"تعلم أسماء الأماكن والأشياء الموجودة داخل المنزل.",
+vocab:[
+["house","منزل"],
+["room","غرفة"],
+["kitchen","مطبخ"],
+["bedroom","غرفة النوم"],
+["door","باب"],
+["window","نافذة"],
+["chair","كرسي"],
+["table","طاولة"]
+],
+sentences:[
+["My room is small but comfortable.","غرفتي صغيرة لكنها مريحة."],
+["There is a table near the window.","توجد طاولة بالقرب من النافذة."],
+["My mother is cooking in the kitchen.","والدتي تطبخ في المطبخ."],
+["Please close the door before you leave.","من فضلك أغلق الباب قبل أن تغادر."],
+["I usually read books in my room.","عادة أقرأ الكتب في غرفتي."]
+]
+},
+
+{
+title:"المدينة والأماكن",
+icon:"🏙️",
+description:"تعلم كيف تتحدث عن الأماكن التي توجد في المدينة.",
+vocab:[
+["city","مدينة"],
+["street","شارع"],
+["market","سوق"],
+["hospital","مستشفى"],
+["school","مدرسة"],
+["restaurant","مطعم"],
+["station","محطة"],
+["park","حديقة"]
+],
+sentences:[
+["There is a large market near my house.","يوجد سوق كبير بالقرب من منزلي."],
+["The hospital is next to the main street.","المستشفى بجانب الشارع الرئيسي."],
+["We went to the park in the afternoon.","ذهبنا إلى الحديقة بعد الظهر."],
+["The restaurant is across from the station.","المطعم مقابل المحطة."],
+["I know many places in my city.","أعرف أماكن كثيرة في مدينتي."]
+]
+},
+
+{
+title:"السفر والمواصلات",
+icon:"✈️",
+description:"تعلم الكلمات والجمل التي تحتاجها عند السفر والتنقل.",
+vocab:[
+["travel","يسافر"],
+["airport","مطار"],
+["train","قطار"],
+["bus","حافلة"],
+["ticket","تذكرة"],
+["hotel","فندق"],
+["journey","رحلة"],
+["passport","جواز سفر"]
+],
+sentences:[
+["I want to travel to another city next month.","أريد السفر إلى مدينة أخرى الشهر القادم."],
+["We arrived at the airport early.","وصلنا إلى المطار مبكرًا."],
+["Where can I buy a bus ticket?","أين يمكنني شراء تذكرة حافلة؟"],
+["The journey was long but enjoyable.","كانت الرحلة طويلة لكنها ممتعة."],
+["We stayed in a small hotel near the station.","أقمنا في فندق صغير بالقرب من المحطة."]
+]
+},
+
+{
+title:"الطقس والفصول",
+icon:"☀️",
+description:"تعلم كيف تصف الطقس والفصول ودرجات الحرارة.",
+vocab:[
+["weather","طقس"],
+["sunny","مشمس"],
+["rainy","ممطر"],
+["cloudy","غائم"],
+["windy","عاصف"],
+["hot","حار"],
+["cold","بارد"],
+["winter","الشتاء"]
+],
+sentences:[
+["The weather is sunny today.","الطقس مشمس اليوم."],
+["It was very cold yesterday morning.","كان الجو باردًا جدًا صباح أمس."],
+["I like walking when the weather is warm.","أحب المشي عندما يكون الطقس دافئًا."],
+["It may rain this evening.","قد تمطر هذا المساء."],
+["Winter is colder than autumn.","الشتاء أبرد من الخريف."]
+]
+},
+
+{
+title:"الهوايات ووقت الفراغ",
+icon:"🎮",
+description:"تعلم كيف تتحدث عن الأشياء التي تحب فعلها في وقت فراغك.",
+vocab:[
+["read","يقرأ"],
+["write","يكتب"],
+["play","يلعب"],
+["watch","يشاهد"],
+["listen","يستمع"],
+["draw","يرسم"],
+["music","موسيقى"],
+["game","لعبة"]
+],
+sentences:[
+["I like reading books in my free time.","أحب قراءة الكتب في وقت فراغي."],
+["My brother enjoys playing video games.","أخي يستمتع بلعب ألعاب الفيديو."],
+["I often listen to music after school.","غالبًا أستمع إلى الموسيقى بعد المدرسة."],
+["She likes drawing pictures of nature.","هي تحب رسم صور للطبيعة."],
+["We sometimes watch movies together.","أحيانًا نشاهد الأفلام معًا."]
+]
+},
+
+{
+title:"العمل والمهن",
+icon:"💼",
+description:"تعلم مفردات العمل والمهن وبعض الجمل المفيدة.",
+vocab:[
+["job","وظيفة"],
+["work","عمل"],
+["doctor","طبيب"],
+["teacher","أستاذ"],
+["engineer","مهندس"],
+["waiter","نادل"],
+["manager","مدير"],
+["office","مكتب"]
+],
+sentences:[
+["My brother wants to become an engineer.","أخي يريد أن يصبح مهندسًا."],
+["The doctor works at the hospital.","الطبيب يعمل في المستشفى."],
+["She has a new job in an office.","لديها وظيفة جديدة في مكتب."],
+["The manager spoke to the workers.","تحدث المدير مع العمال."],
+["I want to learn skills that will help me in the future.","أريد تعلم مهارات ستساعدني في المستقبل."]
+]
+},
+
+{
+title:"التسوق والمال",
+icon:"🛒",
+description:"تعلم الجمل التي تحتاجها عند شراء الأشياء والسؤال عن الأسعار.",
+vocab:[
+["buy","يشتري"],
+["sell","يبيع"],
+["price","سعر"],
+["cheap","رخيص"],
+["expensive","غالي"],
+["money","مال"],
+["shop","متجر"],
+["change","الباقي"]
+],
+sentences:[
+["How much does this shirt cost?","كم ثمن هذا القميص؟"],
+["This phone is too expensive for me.","هذا الهاتف غالٍ جدًا بالنسبة لي."],
+["I want to buy a new pair of shoes.","أريد شراء حذاء جديد."],
+["Do you have anything cheaper?","هل لديك شيء أرخص؟"],
+["Here is your change.","هذا هو الباقي الخاص بك."]
+]
+},
+
+{
+title:"الصحة والجسم",
+icon:"❤️",
+description:"تعلم كلمات الجسم والصحة وكيفية التعبير عن بعض الأعراض بشكل عام.",
+vocab:[
+["head","رأس"],
+["hand","يد"],
+["leg","ساق"],
+["eye","عين"],
+["doctor","طبيب"],
+["medicine","دواء"],
+["healthy","صحي"],
+["pain","ألم"]
+],
+sentences:[
+["I do not feel well today.","لا أشعر أنني بخير اليوم."],
+["My brother has a pain in his leg.","أخي لديه ألم في ساقه."],
+["You should talk to a doctor if you feel unwell.","يجب أن تتحدث مع طبيب إذا كنت تشعر بالمرض."],
+["Drinking enough water is important.","شرب كمية كافية من الماء مهم."],
+["Regular sleep is important for your health.","النوم المنتظم مهم لصحتك."]
+]
+},
+
+{
+title:"الأصدقاء والعلاقات",
+icon:"🤝",
+description:"تعلم كيف تتحدث عن الأصدقاء والمساعدة والاحترام.",
+vocab:[
+["friend","صديق"],
+["kind","لطيف"],
+["help","يساعد"],
+["trust","يثق"],
+["respect","يحترم"],
+["together","معًا"],
+["honest","صادق"],
+["support","يدعم"]
+],
+sentences:[
+["A good friend listens when you need help.","الصديق الجيد يستمع عندما تحتاج إلى المساعدة."],
+["We always help each other.","نحن دائمًا نساعد بعضنا."],
+["I respect people who are honest with me.","أحترم الأشخاص الذين يكونون صادقين معي."],
+["My friends support me when I have a difficult day.","أصدقائي يدعمونني عندما أمر بيوم صعب."],
+["We enjoy spending time together.","نستمتع بقضاء الوقت معًا."]
+]
+},
+
+{
+title:"الماضي",
+icon:"🕰️",
+description:"تعلم أساسيات الحديث عن الأشياء التي حدثت في الماضي.",
+vocab:[
+["yesterday","أمس"],
+["last week","الأسبوع الماضي"],
+["went","ذهب"],
+["saw","رأى"],
+["visited","زار"],
+["played","لعب"],
+["watched","شاهد"],
+["finished","أنهى"]
+],
+sentences:[
+["I visited my friend yesterday.","زرت صديقي أمس."],
+["We played football last week.","لعبنا كرة القدم الأسبوع الماضي."],
+["She watched a movie last night.","شاهدت فيلمًا الليلة الماضية."],
+["I finished my homework before dinner.","أنهيت واجبي قبل العشاء."],
+["They went to the market in the morning.","ذهبوا إلى السوق في الصباح."]
+]
+},
+
+{
+title:"المستقبل والخطط",
+icon:"🚀",
+description:"تعلم كيف تتحدث عن خططك وما تريد القيام به مستقبلًا.",
+vocab:[
+["tomorrow","غدًا"],
+["next week","الأسبوع القادم"],
+["future","المستقبل"],
+["plan","خطة"],
+["will","سوف"],
+["learn","يتعلم"],
+["visit","يزور"],
+["start","يبدأ"]
+],
+sentences:[
+["I will study English tomorrow.","سأدرس الإنجليزية غدًا."],
+["We are going to visit our family next week.","سنزور عائلتنا الأسبوع القادم."],
+["I want to improve my English in the future.","أريد تحسين لغتي الإنجليزية في المستقبل."],
+["She will start a new course soon.","ستبدأ دورة جديدة قريبًا."],
+["I have a plan for the next month.","لدي خطة للشهر القادم."]
+]
+},
+
+{
+title:"الإنجليزية في العمل",
+icon:"🗣️",
+description:"جمل عملية للتواصل في العمل والتحدث مع الزبائن والزملاء.",
+vocab:[
+["customer","زبون"],
+["order","طلب"],
+["table","طاولة"],
+["wait","ينتظر"],
+["ready","جاهز"],
+["problem","مشكلة"],
+["help","مساعدة"],
+["welcome","أهلًا"]
+],
+sentences:[
+["Hello, how can I help you?","مرحبًا، كيف يمكنني مساعدتك؟"],
+["Are you ready to order?","هل أنتم مستعدون لطلب الطعام؟"],
+["Please wait a few minutes.","من فضلك انتظر بضع دقائق."],
+["Your order will be ready soon.","سيكون طلبك جاهزًا قريبًا."],
+["I am sorry for the delay.","أنا آسف على التأخير."]
+]
+},
+
+{
+title:"المحادثة اليومية",
+icon:"💬",
+description:"جمل شائعة تساعدك على فهم المحادثات اليومية.",
+vocab:[
+["really","حقًا"],
+["maybe","ربما"],
+["sure","بالتأكيد"],
+["because","لأن"],
+["actually","في الحقيقة"],
+["probably","على الأرجح"],
+["already","بالفعل"],
+["again","مرة أخرى"]
+],
+sentences:[
+["Really? I did not know that.","حقًا؟ لم أكن أعرف ذلك."],
+["Maybe we can meet tomorrow.","ربما يمكننا أن نلتقي غدًا."],
+["Sure, I can help you.","بالتأكيد، يمكنني مساعدتك."],
+["I stayed home because I was tired.","بقيت في المنزل لأنني كنت متعبًا."],
+["Can you say that again, please?","هل يمكنك قول ذلك مرة أخرى من فضلك؟"]
+]
+},
+
+{
+title:"مستوى متوسط",
+icon:"📈",
+description:"جمل أطول ومفردات تساعدك على الانتقال من المبتدئ إلى مستوى أفضل.",
+vocab:[
+["improve","يحسن"],
+["experience","تجربة"],
+["important","مهم"],
+["opportunity","فرصة"],
+["successful","ناجح"],
+["decision","قرار"],
+["challenge","تحدٍ"],
+["confidence","ثقة"]
+],
+sentences:[
+["Learning a language requires patience and practice.","تعلم لغة يحتاج إلى الصبر والممارسة."],
+["Every mistake can become a useful learning experience.","كل خطأ يمكن أن يصبح تجربة تعليمية مفيدة."],
+["Practice gives you more confidence when you speak.","الممارسة تمنحك ثقة أكبر عندما تتحدث."],
+["Sometimes a difficult challenge becomes an important opportunity.","أحيانًا يصبح التحدي الصعب فرصة مهمة."],
+["Making a good decision can change your future.","اتخاذ قرار جيد يمكن أن يغير مستقبلك."]
+]
+
+}
+
+];
+
+
+/* =========================================================
+   إنشاء المربعات
+========================================================= */
+
+const cards=document.getElementById("cards");
+
+lessons.forEach((lesson,index)=>{
+
+    const card=document.createElement("div");
+    card.className="card";
+
+    card.innerHTML=`
+        <div class="card-title" onclick="toggleCard(this)">
+            <span>${lesson.icon} ${index+1}. ${lesson.title}</span>
+            <span class="arrow">▼</span>
+        </div>
+
+        <div class="card-buttons">
+            <button class="lesson-btn"
+            onclick="openLesson(${index})">
+                📖 درس
+            </button>
+
+            <button class="exercise-btn"
+            onclick="openQuiz(${index})">
+                📝 تمرين
+            </button>
+        </div>
+    `;
+
+    cards.appendChild(card);
+});
+
+
+/* مربع القصص */
+
+const storyCard=document.createElement("div");
+storyCard.className="card";
+
+storyCard.innerHTML=`
+    <div class="card-title" onclick="openStories()">
+        <span>📚 قصص إنجليزية مترجمة للعربية</span>
+        <span>→</span>
+    </div>
+`;
+
+cards.appendChild(storyCard);
+
+
+function toggleCard(el){
+    el.parentElement.classList.toggle("open");
+}
+
+
+/* =========================================================
+   فتح الدرس
+========================================================= */
+
+function openLesson(index){
+
+    const lesson=lessons[index];
+
+    document.getElementById("lessonTitle").textContent=
+        lesson.icon+" "+lesson.title;
+
+    let html=`
+        <div class="hero">${lesson.icon}</div>
+
+        <p>${lesson.description}</p>
+
+        <h3>📖 الكلمات المهمة</h3>
+
+        <div class="vocab">
+    `;
+
+    lesson.vocab.forEach(word=>{
+        html+=`
+            <div class="word">
+                <div class="english">${word[0]}</div>
+                <div>${word[1]}</div>
+            </div>
+        `;
+    });
+
+    html+=`</div><h3>🗣️ جمل مهمة</h3>`;
+
+    lesson.sentences.forEach(sentence=>{
+        html+=`
+            <div class="example">
+                <div class="en">${sentence[0]}</div>
+                <div class="ar">${sentence[1]}</div>
+            </div>
+        `;
+    });
+
+    html+=`
+        <h3>💡 شرح الدرس</h3>
+
+        <p>
+        لا تحاول حفظ الكلمات بشكل منفصل فقط. حاول استعمالها داخل
+        جمل كاملة. عندما تتعلم كلمة جديدة، اكتب بها جملة من عندك.
+        بهذه الطريقة ستبدأ في فهم طريقة استعمال الكلمة في المحادثة
+        بدل معرفة معناها فقط.
+        </p>
+
+        <p>
+        من الأفضل أن تقرأ الجمل الإنجليزية بصوت مرتفع عدة مرات.
+        لا تقلق إذا كان نطقك غير مثالي في البداية. مع الاستماع
+        والممارسة ستتحسن قدرتك على فهم الكلمات والتحدث بها.
+        </p>
+
+        <div class="tip">
+        🚀 <strong>نصيحة:</strong>
+        حاول اليوم كتابة خمس جمل جديدة باستخدام كلمات هذا الدرس.
+        </div>
+
+        <h3>🎯 بعد الدرس</h3>
+
+        <p>
+        عندما تنتهي من القراءة، اضغط على زر التمرين واختبر نفسك.
+        الأسئلة متنوعة وليست نفس السؤال مكررًا.
+        </p>
+    `;
+
+    document.getElementById("lessonContent").innerHTML=html;
+
+    showPage("lessonPage");
+}
+
+
+/* =========================================================
+   إنشاء أسئلة متنوعة
+========================================================= */
+
+function createQuestions(index){
+
+    const lesson=lessons[index];
+
+    const questions=[];
+
+    /* 1 - معنى الكلمات */
+
+    lesson.vocab.forEach((word,i)=>{
+
+        questions.push({
+            q:'ماذا تعني كلمة "'+word[0]+'"?',
+            options:makeOptions(word[1],lesson.vocab.map(x=>x[1]),i),
+            answer:0,
+            type:"meaning"
+        });
+
+    });
+
+    /* 2 - ترجمة الجمل */
+
+    lesson.sentences.forEach(sentence=>{
+
+        questions.push({
+            q:'ما الترجمة الصحيحة للجملة:<br><b dir="ltr">'+sentence[0]+'</b>',
+            options:makeOptions(
+                sentence[1],
+                lesson.sentences.map(x=>x[1]),
+                Math.floor(Math.random()*4)
+            ),
+            answer:0,
+            type:"translation"
+        });
+
+    });
+
+    /* 3 - عكس الاتجاه */
+
+    lesson.sentences.slice(0,5).forEach(sentence=>{
+
+        questions.push({
+            q:'أي جملة تعني:<br><b>'+sentence[1]+'</b>',
+            options:makeOptions(
+                sentence[0],
+                lesson.sentences.map(x=>x[0]),
+                Math.floor(Math.random()*4)
+            ),
+            answer:0,
+            type:"reverse"
+        });
+
+    });
+
+    /* خلط */
+
+    shuffle(questions);
+
+    /*
+       ضمان 20 سؤالًا بالضبط
+    */
+
+    return questions.slice(0,20);
+}
+
+
+function makeOptions(correct,all,seed){
+
+    let others=all.filter(x=>x!==correct);
+
+    shuffle(others);
+
+    let arr=[correct,...others.slice(0,4)];
+
+    shuffle(arr);
+
+    return arr;
+}
+
+
+function shuffle(arr){
+
+    for(let i=arr.length-1;i>0;i--){
+
+        const j=Math.floor(Math.random()*(i+1));
+
+        [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+
+    return arr;
+}
+
+
+/* =========================================================
+   الاختبار
+========================================================= */
+
+let quizQuestions=[];
+let currentQuestion=0;
+let correctAnswers=0;
+let wrongAnswers=0;
+let answered=false;
+
+
+function openQuiz(index){
+
+    quizQuestions=createQuestions(index);
+
+    currentQuestion=0;
+    correctAnswers=0;
+    wrongAnswers=0;
+
+    document.getElementById("quizTitle").textContent=
+        "📝 تمرين: "+lessons[index].title;
+
+    showPage("quizPage");
+
+    showQuestion();
+}
+
+
+function showQuestion(){
+
+    answered=false;
+
+    const q=quizQuestions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent=
+        "السؤال "+(currentQuestion+1)+" من "+quizQuestions.length;
+
+    document.getElementById("question").innerHTML=q.q;
+
+    document.getElementById("progressBar").style.width=
+        ((currentQuestion)/quizQuestions.length*100)+"%";
+
+    const options=document.getElementById("options");
+
+    options.innerHTML="";
+
+    /*
+       مهم:
+       هنا answer هو 0 لأن أول عنصر
+       هو الإجابة الصحيحة قبل الخلط.
+       لذلك نخلط مرة أخرى مع حفظ مكان الإجابة.
+    */
+
+    const prepared=[...q.options];
+
+    const correctText=prepared[0];
+
+    shuffle(prepared);
+
+    const correctIndex=prepared.indexOf(correctText);
+
+    q.displayAnswer=correctIndex;
+
+    prepared.forEach((answer,i)=>{
+
+        const button=document.createElement("button");
+
+        button.className="option";
+
+        button.innerHTML=
+            String.fromCharCode(65+i)+" — "+answer;
+
+        button.onclick=()=>{
+            checkAnswer(i,button);
+        };
+
+        options.appendChild(button);
+    });
+
+    const feedback=document.getElementById("feedback");
+
+    feedback.className="feedback";
+    feedback.innerHTML="";
+
+    document.getElementById("nextButton").style.display="none";
+}
+
+
+function checkAnswer(index,button){
+
+    if(answered)return;
+
+    answered=true;
+
+    const q=quizQuestions[currentQuestion];
+
+    const buttons=document.querySelectorAll(".option");
+
+    buttons.forEach(b=>b.disabled=true);
+
+    if(index===q.displayAnswer){
+
+        correctAnswers++;
+
+        button.classList.add("correct");
+
+        const feedback=document.getElementById("feedback");
+
+        feedback.className="feedback good";
+
+        feedback.textContent="🟢 إجابة صحيحة! أحسنت.";
+
+    }else{
+
+        wrongAnswers++;
+
+        button.classList.add("wrong");
+
+        buttons[q.displayAnswer].classList.add("correct");
+
+        const feedback=document.getElementById("feedback");
+
+        feedback.className="feedback bad";
+
+        feedback.textContent=
+            "🔴 إجابة خاطئة. الإجابة الصحيحة باللون الأخضر.";
+    }
+
+    document.getElementById("nextButton").style.display="block";
+}
+
+
+function nextQuestion(){
+
+    currentQuestion++;
+
+    if(currentQuestion>=quizQuestions.length){
+        showResult();
+    }else{
+        showQuestion();
+    }
+}
+
+
+function showResult(){
+
+    const total=quizQuestions.length;
+
+    const percentage=Math.round((correctAnswers/total)*100);
+
+    document.getElementById("score").textContent=
+        percentage+"%";
+
+    document.getElementById("correctStat").textContent=
+        "✅ الإجابات الصحيحة: "+correctAnswers;
+
+    document.getElementById("wrongStat").textContent=
+        "❌ الأخطاء: "+wrongAnswers;
+
+    document.getElementById("percentStat").textContent=
+        "📊 النتيجة: "+correctAnswers+" من "+total;
+
+    showPage("resultPage");
+}
+
+
+/* =========================================================
+   القصص
+========================================================= */
+
+const storiesData=[
+
+{
+title:"القصة الأولى: The Small Dream",
+en:`
+Adam was a young student who had a big dream. He wanted to learn English
+because he believed that speaking another language could open new doors
+for him. At first, English was difficult. He could understand some words,
+but long sentences were confusing.
+
+Every evening, Adam studied for thirty minutes. He learned five new words
+and wrote a sentence with each word. Sometimes he made mistakes, but he
+did not stop. He knew that mistakes were a normal part of learning.
+
+One day, his teacher asked the students to speak English in front of the
+class. Adam was nervous, but he decided to try. He spoke slowly and made
+some mistakes. When he finished, his classmates applauded.
+
+Adam smiled. He understood something important that day: progress does
+not happen in one night. Small efforts repeated every day can create a
+big change.
+`,
+ar:`
+كان آدم طالبًا شابًا لديه حلم كبير. كان يريد تعلم الإنجليزية لأنه كان
+يؤمن بأن التحدث بلغة أخرى يمكن أن يفتح له أبوابًا جديدة. في البداية
+كانت الإنجليزية صعبة. كان يستطيع فهم بعض الكلمات، لكن الجمل الطويلة
+كانت تربكه.
+
+كل مساء كان آدم يدرس لمدة ثلاثين دقيقة. كان يتعلم خمس كلمات جديدة
+ويكتب جملة باستخدام كل كلمة. أحيانًا كان يرتكب أخطاء، لكنه لم يتوقف.
+كان يعرف أن الأخطاء جزء طبيعي من التعلم.
+
+في أحد الأيام طلب الأستاذ من الطلاب التحدث بالإنجليزية أمام القسم.
+كان آدم متوترًا، لكنه قرر المحاولة. تحدث ببطء وارتكب بعض الأخطاء.
+عندما انتهى، صفق له زملاؤه.
+
+ابتسم آدم. وفهم شيئًا مهمًا في ذلك اليوم: التقدم لا يحدث في ليلة واحدة.
+المجهودات الصغيرة التي تتكرر كل يوم يمكن أن تصنع تغييرًا كبيرًا.
+`
+},
+
+{
+title:"القصة الثانية: The Lost Phone",
+en:`
+Sarah was walking home after school when she suddenly noticed that her
+phone was missing. She checked her bag, her pockets, and even the books
+she was carrying, but she could not find it.
+
+She remembered using the phone at a small park near her school. She
+quickly returned to the park and looked around the bench where she had
+been sitting.
+
+An old man was sitting nearby. He asked her what she was looking for.
+Sarah explained that she had lost her phone.
+
+The man smiled and showed her a phone that he had found under the bench.
+Sarah was very happy. She thanked him several times.
+
+Before leaving, Sarah realized that losing something can sometimes teach
+us to be more careful. From that day, she always checked her belongings
+before leaving a place.
+`,
+ar:`
+كانت سارة عائدة إلى المنزل بعد المدرسة عندما لاحظت فجأة أن هاتفها
+مفقود. فتشت حقيبتها وجيوبها وحتى الكتب التي كانت تحملها، لكنها لم
+تجده.
+
+تذكرت أنها استخدمت الهاتف في حديقة صغيرة بالقرب من المدرسة. عادت
+بسرعة إلى الحديقة ونظرت حول المقعد الذي كانت تجلس عليه.
+
+كان رجل مسن يجلس بالقرب منها. سألها عما تبحث عنه. شرحت له سارة
+أنها فقدت هاتفها.
+
+ابتسم الرجل وأظهر لها هاتفًا وجده تحت المقعد. كانت سارة سعيدة جدًا.
+شكرته عدة مرات.
+
+قبل أن تغادر، أدركت سارة أن فقدان شيء ما يمكن أن يعلمنا أحيانًا
+أن نكون أكثر حذرًا. ومنذ ذلك اليوم أصبحت دائمًا تتأكد من أغراضها
+قبل مغادرة أي مكان.
+`
+},
+
+{
+title:"القصة الثالثة: A New Friend",
+en:`
+Omar moved to a new school at the beginning of the year. He did not
+know anyone, and he felt nervous during his first few days.
+
+During lunch, he sat alone at a table. A student named Daniel came over
+and asked if he could sit with him.
+
+They started talking about school, football, music, and their favorite
+games. Omar discovered that they had many interests in common.
+
+After several weeks, Omar felt much more comfortable at his new school.
+He realized that making a new friend did not require a perfect first
+conversation. Sometimes all you need is the courage to say hello.
+
+Omar and Daniel became good friends. They helped each other with school
+work and often played football after class.
+`,
+ar:`
+انتقل عمر إلى مدرسة جديدة في بداية السنة. لم يكن يعرف أي شخص، وكان
+يشعر بالتوتر خلال أيامه الأولى.
+
+وقت الغداء جلس وحده على طاولة. جاء طالب اسمه دانيال وسأله إذا كان
+يمكنه الجلوس معه.
+
+بدأ الاثنان يتحدثان عن المدرسة وكرة القدم والموسيقى وألعابهما
+المفضلة. اكتشف عمر أن لديهما اهتمامات مشتركة كثيرة.
+
+بعد عدة أسابيع أصبح عمر يشعر براحة أكبر بكثير في مدرسته الجديدة.
+وأدرك أن تكوين صديق جديد لا يحتاج إلى محادثة أولى مثالية. أحيانًا
+كل ما تحتاجه هو الشجاعة لتقول مرحبًا.
+
+أصبح عمر ودانيال صديقين جيدين. كانا يساعدان بعضهما في الدراسة
+وكثيرًا ما كانا يلعبان كرة القدم بعد انتهاء الدروس.
+`
+},
+
+{
+title:"القصة الرابعة: The Long Journey",
+en:`
+Maya had always wanted to visit another city. During the summer holiday,
+her family decided to take a long trip by train.
+
+They prepared their bags the night before. Early in the morning, they
+went to the station and waited for the train.
+
+The journey lasted several hours. Maya looked through the window and
+watched the villages, fields, and mountains pass by.
+
+At first she was bored, but then she started talking with her younger
+brother. They played a simple word game and laughed together.
+
+When they finally arrived, Maya felt tired but excited. She discovered
+that the journey itself had been an important part of the adventure.
+
+She learned that traveling is not only about reaching a destination.
+It is also about the people you are with and the experiences you collect
+along the way.
+`,
+ar:`
+كانت مايا ترغب دائمًا في زيارة مدينة أخرى. خلال العطلة الصيفية قررت
+عائلتها القيام برحلة طويلة بالقطار.
+
+جهزوا حقائبهم في الليلة السابقة. وفي الصباح الباكر ذهبوا إلى المحطة
+وانتظروا القطار.
+
+استغرقت الرحلة عدة ساعات. كانت مايا تنظر من النافذة وتشاهد القرى
+والحقول والجبال وهي تمر أمامها.
+
+في البداية شعرت بالملل، لكنها بدأت بعد ذلك تتحدث مع أخيها الأصغر.
+لعبا لعبة بسيطة بالكلمات وضحكا معًا.
+
+عندما وصلا أخيرًا شعرت مايا بالتعب لكنها كانت سعيدة ومتحمسة.
+اكتشفت أن الرحلة نفسها كانت جزءًا مهمًا من المغامرة.
+
+تعلمت أن السفر لا يتعلق فقط بالوصول إلى الوجهة، بل يتعلق أيضًا
+بالأشخاص الذين ترافقهم والتجارب التي تجمعها أثناء الطريق.
+`
+},
+
+{
+title:"القصة الخامسة: Never Give Up",
+en:`
+Leo wanted to learn how to speak English confidently. He watched videos,
+read short stories, and practiced every day.
+
+However, after a few weeks, he became frustrated. He understood written
+English, but speaking was still difficult for him.
+
+One evening, Leo decided to change his method. Instead of studying for
+many hours once a week, he started practicing for twenty minutes every
+day.
+
+He spoke to himself in English while walking. He described objects in
+his room and tried to explain what he was doing.
+
+At first, it felt strange. After a month, however, he noticed a change.
+He could create sentences faster and understand conversations more
+easily.
+
+Leo realized that consistency was more important than studying for a
+long time only once in a while.
+
+He continued practicing, and slowly his confidence grew.
+`,
+ar:`
+كان ليو يريد تعلم التحدث بالإنجليزية بثقة. كان يشاهد الفيديوهات،
+ويقرأ القصص القصيرة، ويتدرب كل يوم.
+
+لكن بعد عدة أسابيع شعر بالإحباط. كان يفهم الإنجليزية المكتوبة،
+لكن التحدث كان لا يزال صعبًا بالنسبة إليه.
+
+في إحدى الأمسيات قرر ليو تغيير طريقته. بدل الدراسة لساعات طويلة
+مرة واحدة في الأسبوع، بدأ يتدرب لمدة عشرين دقيقة كل يوم.
+
+كان يتحدث مع نفسه بالإنجليزية أثناء المشي. وكان يصف الأشياء الموجودة
+في غرفته ويحاول شرح ما يفعله.
+
+في البداية بدا الأمر غريبًا. لكن بعد شهر لاحظ تغيرًا. أصبح يستطيع
+تكوين الجمل بسرعة أكبر وفهم المحادثات بسهولة أكبر.
+
+أدرك ليو أن الاستمرارية أهم من الدراسة لفترة طويلة مرة واحدة فقط.
+
+استمر في التدريب، وبدأت ثقته بنفسه تزداد تدريجيًا.
+`
+}
+
+];
+
+
+function openStories(){
+
+    let html="";
+
+    storiesData.forEach((story,i)=>{
+
+        html+=`
+        <div class="story">
+
+            <h3>${i+1}. ${story.title}</h3>
+
+            <h4>🇬🇧 English</h4>
+
+            <div class="story-en">
+                ${story.en.replace(/\n/g,"<br>")}
+            </div>
+
+            <h4>🇸🇦 الترجمة العربية</h4>
+
+            <div class="story-ar">
+                ${story.ar.replace(/\n/g,"<br>")}
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("stories").innerHTML=html;
+
+    showPage("storiesPage");
+}
+
+
+/* =========================================================
+   الصفحات
+========================================================= */
+
+function showPage(id){
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+
+function goHome(){
+
+    showPage("home");
+
+    document.getElementById("side").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+}
+
+
+/* =========================================================
+   القائمة
+========================================================= */
+
+function toggleMenu(){
+
+    document.getElementById("side").classList.toggle("show");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+
+/* =========================================================
+   واتساب
+========================================================= */
+
+function contactDeveloper(){
+
+    window.open(
+        "https://wa.me/212770737040",
+        "_blank"
+    );
+}
+
+
+/* =========================================================
+   الوضع الليلي
+========================================================= */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark")
+    );
+}
+
+
+if(localStorage.getItem("darkMode")==="true"){
+    document.body.classList.add("dark");
+}
+
+</script>
+
+</body>
+  </html>
